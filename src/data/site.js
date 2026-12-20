@@ -1,62 +1,192 @@
-// Every word and number on the site lives here. Edit this file only.
+// All copy for the Adhana Wellness site — matched to the approved live site.
 export const site = {
   name: "Ankit Adhana",
   brand: "Adhana Wellness",
   location: "Dubai, UAE",
   whatsapp: "971528823702",
   whatsappDisplay: "+971 52 882 3702",
-  instagram: "https://www.instagram.com/adhana.wellness",
+  instagram: "https://www.instagram.com/adhana.wellness/",
   instagramHandle: "@adhana.wellness",
 
-  // Section 1 — hero
-  headline: ["Strong", "is a skill"],
-  subline:
-    "Coaching that treats strength as a skill you learn — posture, mobility and load, in that order.",
+  nav: [
+    ["Coach", "#coach"],
+    ["Training", "#training"],
+    ["Approach", "#approach"],
+    ["Credentials", "#credentials"],
+  ],
 
-  // Oversized stat cells (honest numbers only)
+  hero: {
+    label: "Personal Training — Dubai",
+    sub: "Five years coaching people to build strength, lose fat and move better — structured, personalised training built around your body and your life.",
+    meta: [
+      ["5+", "Years coaching"],
+      ["06", "Disciplines"],
+      ["1:1", "In person — Dubai"],
+    ],
+  },
+
+  marqueeOne: [
+    "Strength",
+    "Fat Loss",
+    "Muscle",
+    "Mobility",
+    "Posture",
+    "Rehab",
+  ],
+  marqueeTwo: [
+    "Discipline",
+    "Consistency",
+    "Recovery",
+    "Motivation",
+    "Training",
+  ],
+
   stats: [
-    ["5+", "Years coaching"],
-    ["06", "Areas of expertise"],
-    ["04", "Certifications"],
-    ["1:1", "Personal coaching, Dubai"],
-  ],
-  marquee: ["Strength", "Fat loss", "Muscle", "Posture", "Mobility", "Recovery"],
-
-  // Section 2 — proof + method
-  proof: ["5 years coaching", "K11", "MIFI", "PN Nutrition"],
-  method: [
-    ["Assess", "How you move, before how much you lift."],
-    ["Build", "Progressive load on a body that can take it."],
-    ["Sustain", "Habits and nutrition that survive real life."],
-  ],
-
-  // Section 3 — expertise index (photo swaps on hover / tap)
-  expertise: [
-    ["Strength & Conditioning", "/images/side.jpg"],
-    ["Fat Loss Coaching", "/images/front.jpg"],
-    ["Muscle Building", "/images/cap.jpg"],
-    ["Posture Correction", "/images/back.jpg"],
-    ["Mobility Training", "/images/window.jpg"],
-    ["Rehabilitation-Based Exercise", "/images/portrait.jpg"],
-  ],
-
-  // Section 4 — credentials / outcomes, spec-sheet style
-  credentials: [
-    ["Coach", "Ankit Adhana — Founder, Adhana Wellness"],
-    ["Experience", "5 years, Dubai"],
-    ["Certified", "K11 · MIFI · Rehabilitation Training"],
-    ["Nutrition", "PN Nutrition"],
-    ["Also", "Pilates-based training"],
-    ["Outcomes", "Fat loss · lean muscle · posture · energy"],
+    {
+      label: "Years of coaching",
+      value: "5",
+      suffix: "+",
+      foot: "Structured, personalised coaching — in person, in Dubai.",
+    },
+    {
+      label: "Training disciplines",
+      value: "06",
+      foot: "Strength to rehab — one system, built around you.",
+      filled: true,
+    },
+    {
+      label: "Professional certifications",
+      value: "04",
+      suffix: "+",
+      foot: "Science-based training, supported by formal education.",
+    },
+    {
+      label: "Personal coaching",
+      value: "1",
+      suffix: ":1",
+      foot: "Every session planned for your body, goals and lifestyle.",
+    },
   ],
 
-  // Section 5 — goal selector (prefills the WhatsApp message)
-  goals: ["Build muscle", "Lose fat", "Get stronger", "Fix my posture"],
+  services: [
+    {
+      top: "Personal Training",
+      dots: 2,
+      title: "Strength & Conditioning",
+      copy: "Real, usable strength — progressive, structured programming.",
+      img: "/images/strength.jpg",
+    },
+    {
+      top: "Fat Loss",
+      dots: 2,
+      title: "Fat Loss Coaching",
+      copy: "Sustainable fat loss. No crash diets, no quick fixes.",
+      img: "/images/fat-loss.jpg",
+    },
+    {
+      top: "Muscle",
+      dots: 3,
+      title: "Muscle Building",
+      copy: "Lean muscle with the right stimulus, progression and recovery.",
+      img: "/images/muscle.jpg",
+    },
+    {
+      top: "Posture",
+      dots: 2,
+      title: "Posture Correction",
+      copy: "Undo the desk. Rebuild balanced, confident posture.",
+      img: "/images/posture.jpg",
+    },
+    {
+      top: "Mobility",
+      dots: 2,
+      title: "Mobility Training",
+      copy: "Move freely and pain-free, joint by joint.",
+      img: "/images/mobility.jpg",
+    },
+    {
+      top: "Rehab",
+      dots: 3,
+      title: "Rehabilitation Exercise",
+      copy: "Rebuild strength and confidence after injury or setbacks.",
+      img: "/images/rehab.jpg",
+    },
+  ],
+
+  principles: [
+    [
+      "Built Around You",
+      "Your body, your goals, your lifestyle. The plan adapts to you — not the other way around.",
+    ],
+    [
+      "Proper Movement First",
+      "Every exercise chosen and taught for how your body actually moves.",
+    ],
+    [
+      "Structured Progression",
+      "Planned steps forward — keep improving without plateauing or burning out.",
+    ],
+    [
+      "Injury Prevention",
+      "Safe, effective, science-based training that protects your joints while you get stronger.",
+    ],
+  ],
+
+  certifications: [
+    ["K11 School of Fitness Sciences", ""],
+    ["Mission India Fit Institute", "MIFI"],
+    ["Rehabilitation Training Certification", ""],
+    ["PN Nutrition Certification", ""],
+    ["Pilates-Based Training", "Practical experience"],
+  ],
+
+  results: [
+    "Sustainable fat loss",
+    "Lean muscle development",
+    "Improved strength & mobility",
+    "Better posture & movement",
+    "More energy, better fitness",
+  ],
+
+  // PLACEHOLDERS ONLY — replace with real client stories before sharing.
+  showTestimonials: true,
+  testimonials: [
+    {
+      category: "Fat Loss",
+      quote:
+        "[ Client quote goes here — where they started, what changed, and how they were consistent. ]",
+      name: "[ Client Name ]",
+      result: "[ Result / timeframe — Dubai ]",
+    },
+    {
+      category: "Strength & Muscle",
+      quote:
+        "[ Client quote goes here — where they started, what changed, and how they were consistent. ]",
+      name: "[ Client Name ]",
+      result: "[ Result / timeframe — Dubai ]",
+      filled: true,
+    },
+    {
+      category: "Mobility & Rehab",
+      quote:
+        "[ Client quote goes here — where they started, what changed, and how they were consistent. ]",
+      name: "[ Client Name ]",
+      result: "[ Result / timeframe — Dubai ]",
+    },
+  ],
+
+  goals: [
+    ["Fat Loss", "fat loss"],
+    ["Build Muscle", "building muscle"],
+    ["Strength", "strength & conditioning"],
+    ["Mobility & Posture", "mobility and posture correction"],
+    ["Rehab Training", "rehabilitation-based training"],
+  ],
 };
 
 export function whatsappLink(goal) {
   const text = goal
-    ? `Hi Ankit, I want to ${goal.toLowerCase()}. Can we talk about coaching?`
-    : "Hi Ankit, I would like to know more about coaching.";
+    ? `Hi Ankit, I'd like to start training with you. My goal is ${goal}.`
+    : "Hi Ankit, I'd like to start training with you.";
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
