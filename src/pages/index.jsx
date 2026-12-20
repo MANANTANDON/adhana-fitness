@@ -44,7 +44,7 @@ export default function Home() {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.12 }
+      { threshold: 0.12 },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -53,7 +53,9 @@ export default function Home() {
   return (
     <div ref={rootRef}>
       <Head>
-        <title>{site.brand} — {site.name}, Dubai</title>
+        <title>
+          {site.brand} — {site.name}, Dubai
+        </title>
         <meta
           name="description"
           content="Personal coaching in Dubai by Ankit Adhana. Strength, fat loss, posture, mobility, rehabilitation-based training."
@@ -64,11 +66,22 @@ export default function Home() {
 
       <header className="masthead">
         <span className="brand">
-          <img className="brand-logo" src="/images/logo.png" alt="Adhana Wellness logo" />
-          <span>ADHANA<span className="accent">WELLNESS</span></span>
+          <img
+            className="brand-logo"
+            src="/images/logo.png"
+            alt="Adhana Wellness logo"
+          />
+          <span>
+            ADHANA<span className="accent">WELLNESS</span>
+          </span>
         </span>
         <span className="masthead-loc">{site.location}</span>
-        <a className="masthead-wa" href={whatsappLink(goal)} target="_blank" rel="noreferrer">
+        <a
+          className="masthead-wa"
+          href={whatsappLink(goal)}
+          target="_blank"
+          rel="noreferrer"
+        >
           Start training <span aria-hidden="true">↗</span>
         </a>
       </header>
@@ -86,8 +99,14 @@ export default function Home() {
               </span>
             </h1>
             <p className="hero-sub reveal">{site.subline}</p>
-            <a className="cta reveal" href={whatsappLink(goal)} target="_blank" rel="noreferrer">
-              <span className="cta-bar" aria-hidden="true" /> Message on WhatsApp
+            <a
+              className="cta reveal"
+              href={whatsappLink(goal)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="cta-bar" aria-hidden="true" /> Message on
+              WhatsApp
             </a>
           </div>
           <figure className="hero-photo reveal">
@@ -106,12 +125,18 @@ export default function Home() {
             </h2>
             <p>
               Biomechanics-first coaching built around your body, goals and
-              lifestyle. Proper movement, structured progression, results that last.
+              lifestyle. Proper movement, structured progression, results that
+              last.
             </p>
           </div>
           <div className="stats-grid">
             {site.stats.map(([value, label], i) => (
-              <div key={label} className={i === 1 ? "stat-cell filled reveal" : "stat-cell reveal"}>
+              <div
+                key={label}
+                className={
+                  i === 1 ? "stat-cell filled reveal" : "stat-cell reveal"
+                }
+              >
                 <span className="stat-label">{label}</span>
                 <span className="display stat-value">{value}</span>
               </div>
@@ -141,13 +166,22 @@ export default function Home() {
                 to get stronger
               </h2>
             </div>
-            <a className="cta" href={whatsappLink(goal)} target="_blank" rel="noreferrer">
+            <a
+              className="cta"
+              href={whatsappLink(goal)}
+              target="_blank"
+              rel="noreferrer"
+            >
               <span className="cta-bar" aria-hidden="true" /> Ask Ankit
             </a>
           </div>
           <div className="tile-grid">
             {site.expertise.map(([label, src], i) => (
-              <figure key={label} className="tile reveal" style={{ transitionDelay: `${(i % 3) * 70}ms` }}>
+              <figure
+                key={label}
+                className="tile reveal"
+                style={{ transitionDelay: `${(i % 3) * 70}ms` }}
+              >
                 <figcaption>
                   <span>{label}</span>
                   <span className="tile-dots" aria-hidden="true">
@@ -172,8 +206,8 @@ export default function Home() {
               it matters<span className="accent-on-green">.</span>
             </h2>
             <p>
-              Five years coaching in Dubai. Posture, mobility and load — in
-              that order — so the strength you build is strength you keep.
+              Five years coaching in Dubai. Posture, mobility and load — in that
+              order — so the strength you build is strength you keep.
             </p>
             <dl className="spec-table">
               {site.credentials.map(([k, v]) => (
@@ -185,7 +219,11 @@ export default function Home() {
             </dl>
           </div>
           <figure className="coach-photo reveal">
-            <img src="/images/portrait.jpg" alt="Ankit Adhana, founder of Adhana Wellness" loading="lazy" />
+            <img
+              src="/images/portrait.jpg"
+              alt="Ankit Adhana, founder of Adhana Wellness"
+              loading="lazy"
+            />
             <figcaption>
               {site.name} — Founder, {site.brand}
             </figcaption>
@@ -211,17 +249,28 @@ export default function Home() {
               >
                 <span className="num">0{i + 1}</span>
                 <span className="display goal-label">{g}</span>
-                <span className="goal-mark" aria-hidden="true">{goal === g ? "■" : "□"}</span>
+                <span className="goal-mark" aria-hidden="true">
+                  {goal === g ? "■" : "□"}
+                </span>
               </button>
             ))}
           </div>
-          <a className="big-cta reveal" href={whatsappLink(goal)} target="_blank" rel="noreferrer">
+          <a
+            className="big-cta reveal"
+            href={whatsappLink(goal)}
+            target="_blank"
+            rel="noreferrer"
+          >
             {goal ? `Message Ankit — ${goal}` : "Message Ankit on WhatsApp"}
             <span aria-hidden="true"> ↗</span>
           </a>
           <div className="contact-meta reveal">
-            <a href={whatsappLink(goal)} target="_blank" rel="noreferrer">{site.whatsappDisplay}</a>
-            <a href={site.instagram} target="_blank" rel="noreferrer">{site.instagramHandle}</a>
+            <a href={whatsappLink(goal)} target="_blank" rel="noreferrer">
+              {site.whatsappDisplay}
+            </a>
+            <a href={site.instagram} target="_blank" rel="noreferrer">
+              {site.instagramHandle}
+            </a>
             <span>{site.location}</span>
           </div>
         </section>
@@ -230,18 +279,30 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-top">
           <span className="brand">
-            <img className="brand-logo" src="/images/logo.png" alt="Adhana Wellness logo" />
-            <span>ADHANA<span className="accent">WELLNESS</span></span>
+            <img
+              className="brand-logo"
+              src="/images/logo.png"
+              alt="Adhana Wellness logo"
+            />
+            <span>
+              ADHANA<span className="accent">WELLNESS</span>
+            </span>
           </span>
-          <a href={whatsappLink(goal)} target="_blank" rel="noreferrer">{site.whatsappDisplay}</a>
-          <a href={site.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href={whatsappLink(goal)} target="_blank" rel="noreferrer">
+            {site.whatsappDisplay}
+          </a>
+          <a href={site.instagram} target="_blank" rel="noreferrer">
+            Instagram ↗
+          </a>
         </div>
         <div className="wordmark" aria-hidden="true">
           ADHANA
         </div>
         <Marquee />
         <div className="footer-base">
-          <span>© {site.brand} — {site.name}</span>
+          <span>
+            © {site.brand} — {site.name}
+          </span>
           <span>{site.location}</span>
         </div>
       </footer>
@@ -250,3 +311,5 @@ export default function Home() {
     </div>
   );
 }
+
+//developed by 4d616e616e
