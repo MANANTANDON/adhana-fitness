@@ -18,7 +18,7 @@ export default function Testimonials() {
       setIndex(((next % items.length) + items.length) % items.length);
       setCycle((c) => c + 1);
     },
-    [items.length],
+    [items.length]
   );
 
   const stop = useCallback(() => {
@@ -38,16 +38,13 @@ export default function Testimonials() {
   }, [items.length]);
 
   useEffect(() => {
-    reduced.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = rootRef.current;
     let io;
     if ("IntersectionObserver" in window && el) {
       io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => (e.isIntersecting ? start() : stop())),
-        { threshold: 0.25 },
+        (entries) => entries.forEach((e) => (e.isIntersecting ? start() : stop())),
+        { threshold: 0.25 }
       );
       io.observe(el);
     } else {
@@ -73,18 +70,11 @@ export default function Testimonials() {
     <section className="section testimonials" id="testimonials">
       <div className="sec-head">
         <div>
-          <p className="label">
-            <span aria-hidden="true">↗</span> Client Testimonials
-          </p>
-          <h2 className="display h2">
-            <span className="bright">Proof,</span>
-            <br />
-            Not Promises.
-          </h2>
+          <p className="label"><span aria-hidden="true">↗</span> Client Testimonials</p>
+          <h2 className="display h2"><span className="bright">Proof,</span><br />Not Promises.</h2>
         </div>
         <p className="sec-intro">
-          Fat loss, strength, mobility —{" "}
-          <strong>three client stories, in their own words.</strong>
+          Fat loss, strength, mobility — <strong>three client stories, in their own words.</strong>
         </p>
       </div>
 
@@ -96,19 +86,10 @@ export default function Testimonials() {
         aria-roledescription="carousel"
         aria-label="Client testimonials — use arrow keys or swipe"
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            manual(index - 1);
-          }
-          if (e.key === "ArrowRight") {
-            e.preventDefault();
-            manual(index + 1);
-          }
+          if (e.key === "ArrowLeft") { e.preventDefault(); manual(index - 1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); manual(index + 1); }
         }}
-        onPointerDown={(e) => {
-          pointerX.current = e.clientX;
-          stop();
-        }}
+        onPointerDown={(e) => { pointerX.current = e.clientX; stop(); }}
         onPointerUp={(e) => {
           if (pointerX.current !== null) {
             const dx = e.clientX - pointerX.current;
@@ -117,15 +98,9 @@ export default function Testimonials() {
           pointerX.current = null;
           start();
         }}
-        onPointerCancel={() => {
-          pointerX.current = null;
-          start();
-        }}
+        onPointerCancel={() => { pointerX.current = null; start(); }}
       >
-        <div
-          className="carousel-track"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
+        <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
           {items.map((t, i) => (
             <figure
               key={t.category}
@@ -137,40 +112,25 @@ export default function Testimonials() {
                 <span className="placeholder-tag">Placeholder</span>
               </div>
               <div className="slide-left">
-                <span className="quote-mark display" aria-hidden="true">
-                  &ldquo;
-                </span>
+                <span className="quote-mark display" aria-hidden="true">&ldquo;</span>
                 <h3 className="display slide-cat">{t.category}</h3>
               </div>
               <blockquote className="slide-quote">{t.quote}</blockquote>
               <figcaption className="slide-caption">
-                <span className="avatar display" aria-hidden="true">
-                  ?
-                </span>
+                <span className="avatar display" aria-hidden="true">?</span>
                 <span>
                   <span className="slide-name display">{t.name}</span>
                   <span className="slide-result">{t.result}</span>
                 </span>
               </figcaption>
-              <span
-                key={i === index ? cycle : "idle"}
-                className="slide-bar"
-                aria-hidden="true"
-              />
+              <span key={i === index ? cycle : "idle"} className="slide-bar" aria-hidden="true" />
             </figure>
           ))}
         </div>
       </div>
 
       <div className="carousel-controls">
-        <button
-          type="button"
-          className="ctrl-btn"
-          aria-label="Previous testimonial"
-          onClick={() => manual(index - 1)}
-        >
-          ←
-        </button>
+        <button type="button" className="ctrl-btn" aria-label="Previous testimonial" onClick={() => manual(index - 1)}>←</button>
         <span className="counter display" aria-live="polite">
           0{index + 1} <span className="counter-total">/ 0{items.length}</span>
         </span>
@@ -186,14 +146,12 @@ export default function Testimonials() {
             />
           ))}
         </div>
-        <button
-          type="button"
-          className="ctrl-btn next"
-          aria-label="Next testimonial"
-          onClick={() => manual(index + 1)}
-        >
-          →
-        </button>
+        <button type="button" className="ctrl-btn next" aria-label="Next testimonial" onClick={() => manual(index + 1)}>→</button>
+      </div>
+
+      <div className="testi-note">
+        <span><b>Placeholder slots</b> — swap in real client quotes, names &amp; results</span>
+        <span>Auto-scrolling — swipe or use arrows</span>
       </div>
     </section>
   );

@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Head from "next/head";
 import { site, whatsappLink } from "@/data/site";
 import Testimonials from "@/components/Testimonials";
 import ContactBar from "@/components/ContactBar";
+import Icon from "@/components/Icons";
+import TrainingPopup from "@/components/TrainingPopup";
 
 function Label({ children }) {
   return (
@@ -15,14 +17,15 @@ function Label({ children }) {
 function Marquee({ words, dark }) {
   const half = (
     <span className="marquee-half">
-      {words.map((w) => (
-        <span key={w} className="marquee-word">
-          {w}{" "}
-          <span className="marquee-star" aria-hidden="true">
-            ✦
+      {words.map((w) => {
+        const [word, color] = Array.isArray(w) ? w : [w, null];
+        return (
+          <span key={word} className="marquee-word">
+            <span style={color ? { color } : undefined}>{word}</span>{" "}
+            <span className="marquee-star" aria-hidden="true">✦</span>
           </span>
-        </span>
-      ))}
+        );
+      })}
     </span>
   );
   return (
@@ -37,6 +40,11 @@ function Marquee({ words, dark }) {
 
 export default function Home() {
   const [goal, setGoal] = useState(null); // [label, dataGoal]
+  const [popup, setPopup] = useState(null); // Core Training index or null
+  const navPopup = useCallback((next) => {
+    const total = site.services.length;
+    setPopup(((next % total) + total) % total);
+  }, []);
   const [copied, setCopied] = useState(false);
   const wa = whatsappLink(goal ? goal[1] : null);
 
@@ -69,29 +77,21 @@ export default function Home() {
 
       <header className="header">
         <a className="brand" href="#top">
-          <img
-            className="brand-logo"
-            src="/images/logo.png"
-            alt="Adhana Wellness logo"
-          />
+          <img className="brand-logo" src="/images/logo.png" alt="Adhana Wellness logo" />
           <span className="brand-name display">
-            Adhana<span className="bright">.</span>
+            Adhana <span className="bright">Wellness</span>
           </span>
           <small className="brand-small">
-            Wellness
-            <br />
             Dubai, UAE
           </small>
         </a>
         <nav className="nav" aria-label="Sections">
           {site.nav.map(([label, href]) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
+            <a key={href} href={href}>{label}</a>
           ))}
         </nav>
         <a className="header-cta" href={wa} target="_blank" rel="noreferrer">
-          Start Training <span aria-hidden="true">↗</span>
+          Start Training <Icon name="arrow" size={14} />
         </a>
       </header>
 
@@ -109,21 +109,11 @@ export default function Home() {
               <strong>Ankit Adhana.</strong> {site.hero.sub}
             </p>
             <div className="hero-actions">
-              <a
-                className="btn btn-green"
-                href={wa}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Chat on WhatsApp <span aria-hidden="true">↗</span>
+              <a className="btn btn-green" href={wa} target="_blank" rel="noreferrer">
+                <Icon name="message" size={16} /> Chat on WhatsApp
               </a>
-              <a
-                className="btn btn-ghost"
-                href={site.instagram}
-                target="_blank"
-                rel="noreferrer"
-              >
-                @adhana.wellness
+              <a className="btn btn-ghost" href={site.instagram} target="_blank" rel="noreferrer">
+                <Icon name="instagram" size={16} /> @adhana.wellness
               </a>
             </div>
             <div className="hero-meta">
@@ -136,7 +126,7 @@ export default function Home() {
           </div>
           <figure className="hero-photo">
             <img
-              className="bw"
+              className="colour"
               src="/images/hero.jpg"
               alt="Ankit Adhana, founder of Adhana Wellness, arms crossed in the gym"
             />
@@ -173,19 +163,17 @@ export default function Home() {
             </div>
             <p className="sec-intro">
               Real transformation comes from{" "}
-              <strong>
-                consistency, proper guidance and the right training system
-              </strong>{" "}
+              <strong>consistency, proper guidance and the right training system</strong>{" "}
               — not a generic plan copied off the internet.
             </p>
           </div>
           <div className="stats-grid">
             {site.stats.map((s) => (
-              <div
-                key={s.label}
-                className={`stat-cell${s.filled ? " filled" : ""}`}
-              >
-                <span className="stat-label">{s.label}</span>
+              <div key={s.label} className="stat-cell" style={{ "--c": s.color }}>
+                <span className="stat-top">
+                  <span className="icon-badge"><Icon name={s.icon} size={20} /></span>
+                  <span className="stat-label">{s.label}</span>
+                </span>
                 <span className="display stat-num">
                   {s.value}
                   {s.suffix && <span className="bright">{s.suffix}</span>}
@@ -208,27 +196,34 @@ export default function Home() {
               </h2>
             </div>
             <p className="sec-intro">
-              Starting out, returning after a break, or pushing for the next
-              level — <strong>your programme starts where you are now.</strong>
+              Starting out, returning after a break, or pushing for the next level —{" "}
+              <strong>your programme starts where you are now.</strong>
             </p>
           </div>
           <div className="services-grid">
             {site.services.map((s, i) => (
-              <article key={s.title} className="service-card">
-                <img className="bw" src={s.img} alt={s.title} loading="lazy" />
-                <div className="service-top">
-                  <span>{s.top}</span>
-                  <span className="service-dots" aria-hidden="true">
-                    {"●".repeat(s.dots)}
-                  </span>
-                </div>
-                <div className="service-bottom">
+              <button
+                key={s.title}
+                type="button"
+                className="service-card"
+                style={{ "--c": s.color }}
+                onClick={() => setPopup(i)}
+                aria-haspopup="dialog"
+                aria-label={`${s.title} — how Ankit will train you`}
+              >
+                <img className="colour" src={s.img} alt={s.title} loading="lazy" />
+                <span className="service-top">
+                  <span className="service-chip">{s.top}</span>
+                  <span className="icon-badge service-icon"><Icon name={s.icon} size={19} /></span>
+                </span>
+                <span className="service-bottom">
                   <span className="service-num">/ 0{i + 1}</span>
-                  <h3 className="display service-title">{s.title}</h3>
-                  <p className="service-copy">{s.copy}</p>
-                </div>
+                  <span className="display service-title">{s.title}</span>
+                  <span className="service-copy">{s.copy}</span>
+                  <span className="service-hint">How I&apos;ll train you <Icon name="arrow" size={13} /></span>
+                </span>
                 <span className="service-bar" aria-hidden="true" />
-              </article>
+              </button>
             ))}
           </div>
         </section>
@@ -248,27 +243,23 @@ export default function Home() {
             </div>
             <p className="sec-intro">
               No generic workout plans.{" "}
-              <strong>
-                Proper movement, injury prevention and structured progression
-              </strong>{" "}
+              <strong>Proper movement, injury prevention and structured progression</strong>{" "}
               — so results actually last.
             </p>
           </div>
           <div className="approach-grid">
             <figure className="approach-photo">
-              <img
-                className="bw"
-                src="/images/train.jpg"
-                alt="Ankit Adhana training"
-                loading="lazy"
-              />
+              <img className="colour" src="/images/train.jpg" alt="Ankit Adhana training" loading="lazy" />
               <span className="photo-tag">Built for results</span>
             </figure>
             <div>
               <div className="principles">
-                {site.principles.map(([title, copy], i) => (
-                  <div key={title} className="principle">
-                    <span className="display principle-num">0{i + 1}</span>
+                {site.principles.map(([title, copy, icon, color], i) => (
+                  <div key={title} className="principle" style={{ "--c": color }}>
+                    <span className="principle-side">
+                      <span className="icon-badge"><Icon name={icon} size={19} /></span>
+                      <span className="display principle-num">0{i + 1}</span>
+                    </span>
                     <div>
                       <h3 className="display principle-title">{title}</h3>
                       <p className="principle-copy">{copy}</p>
@@ -307,6 +298,7 @@ export default function Home() {
               <ul className="cred-list">
                 {site.certifications.map(([name, small], i) => (
                   <li key={name}>
+                    <span className="cred-icon"><Icon name="award" size={17} /></span>
                     <span className="cred-num">0{i + 1}</span>
                     <span>
                       {name}
@@ -322,19 +314,17 @@ export default function Home() {
                 {site.results.map((r) => (
                   <li key={r}>
                     <span>{r}</span>
-                    <span className="tick" aria-hidden="true">
-                      ✓
-                    </span>
+                    <span className="tick" aria-hidden="true"><Icon name="check" size={13} /></span>
                   </li>
                 ))}
               </ul>
             </div>
-            {/* <figure className="cred-photo">
-              <img className="bw" src="/images/portrait.jpg" alt="Ankit Adhana, coach" loading="lazy" />
+            <figure className="cred-photo">
+              <img className="colour" src="/images/portrait.jpg" alt="Ankit Adhana, coach" loading="lazy" />
               <span className="photo-tag dark">
                 Ankit Adhana <span className="bright">/ Coach</span>
               </span>
-            </figure> */}
+            </figure>
           </div>
         </section>
 
@@ -358,43 +348,35 @@ export default function Home() {
           </div>
 
           <div className="goal-list" role="group" aria-label="Your goal">
-            {site.goals.map(([label, dataGoal], i) => {
+            {site.goals.map(([label, dataGoal, icon, color], i) => {
               const selected = goal && goal[0] === label;
               return (
                 <button
                   key={label}
                   type="button"
                   className="goal-row"
+                  style={{ "--c": color }}
                   aria-pressed={!!selected}
                   onClick={() => setGoal(selected ? null : [label, dataGoal])}
                 >
                   <span className="goal-num">/ 0{i + 1}</span>
-                  <span className="display goal-name">{label}</span>
-                  <span className="goal-arrow" aria-hidden="true">
-                    ↗
+                  <span className="goal-main">
+                    <span className="icon-badge goal-icon"><Icon name={icon} size={20} /></span>
+                    <span className="display goal-name">{label}</span>
                   </span>
+                  <span className="goal-arrow" aria-hidden="true"><Icon name="arrow" size={20} /></span>
                 </button>
               );
             })}
           </div>
 
           <div className="contact-actions">
-            <a
-              className="btn btn-green"
-              href={wa}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {goal ? `Message Ankit — ${goal[1]}` : "Message on WhatsApp"}{" "}
-              <span aria-hidden="true">↗</span>
+            <a className="btn btn-green" href={wa} target="_blank" rel="noreferrer">
+              <Icon name="message" size={16} />{" "}
+              {goal ? `Message Ankit — ${goal[1]}` : "Message on WhatsApp"}
             </a>
-            <a
-              className="btn btn-ghost"
-              href={site.instagram}
-              target="_blank"
-              rel="noreferrer"
-            >
-              DM on Instagram
+            <a className="btn btn-ghost" href={site.instagram} target="_blank" rel="noreferrer">
+              <Icon name="instagram" size={16} /> DM on Instagram
             </a>
           </div>
 
@@ -421,18 +403,13 @@ export default function Home() {
         <div className="footer-top">
           <div>
             <span className="footer-brand">
-              <img
-                className="footer-logo"
-                src="/images/logo.png"
-                alt="Adhana Wellness logo"
-              />
+              <img className="footer-logo" src="/images/logo.png" alt="Adhana Wellness logo" />
               <span className="display footer-brand-name">
-                Adhana<span className="bright">.</span>
+                Adhana <span className="bright">Wellness</span>
               </span>
             </span>
             <p className="footer-note">
-              Personal training by Ankit Adhana — founder of Adhana Wellness.
-              Begin your journey.
+              Personal training by Ankit Adhana — founder of Adhana Wellness. Begin your journey.
             </p>
           </div>
           <div>
@@ -443,20 +420,14 @@ export default function Home() {
               <a href="#approach">Approach</a>
               <a href="#credentials">Credentials</a>
               <a href="#testimonials">Testimonials</a>
-              <a href="#contact" className="hot">
-                Start Now
-              </a>
+              <a href="#contact" className="hot">Start Now</a>
             </nav>
           </div>
           <div>
             <p className="footer-label">Connect</p>
             <div className="footer-links">
-              <a href={wa} target="_blank" rel="noreferrer">
-                WhatsApp
-              </a>
-              <a href={site.instagram} target="_blank" rel="noreferrer">
-                Instagram
-              </a>
+              <a href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={16} /> WhatsApp</a>
+              <a href={site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={16} /> Instagram</a>
             </div>
             <p className="footer-note">
               {site.whatsappDisplay}
@@ -466,7 +437,7 @@ export default function Home() {
           </div>
         </div>
         <div className="display wordmark" aria-hidden="true">
-          Adhana<span className="bright">.</span>
+          Adhana Wellness<span className="bright">.</span>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Adhana Wellness</span>
@@ -476,6 +447,7 @@ export default function Home() {
       </footer>
 
       <ContactBar goal={goal ? goal[1] : null} />
+      <TrainingPopup index={popup} onClose={() => setPopup(null)} onNav={navPopup} />
     </div>
   );
 }
