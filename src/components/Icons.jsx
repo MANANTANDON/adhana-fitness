@@ -77,6 +77,12 @@ const paths = {
   check: <path d="m4.5 12.5 5 5 10-11" />,
   arrow: <path d="M7 17 17 7M9 7h8v8" />,
   x: <path d="M6 6l12 12M18 6 6 18" />,
+  pin: (
+    <>
+      <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
+      <circle cx="12" cy="10" r="2.6" />
+    </>
+  ),
   chevL: <path d="m14.5 5-7 7 7 7" />,
   chevR: <path d="m9.5 5 7 7-7 7" />,
 };

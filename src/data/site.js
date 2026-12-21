@@ -15,13 +15,13 @@ export const site = {
     sub: "Five years coaching people to build strength, lose fat and move better — structured, personalised training built around your body and your life.",
     meta: [["5+", "Years coaching"], ["06", "Disciplines"], ["1:1", "In person — Dubai"]],
   },
-  marqueeOne: [["Strength", "#a3e635"], ["Fat Loss", "#f5a623"], ["Muscle", "#ff6b57"], ["Mobility", "#22d3ee"], ["Posture", "#38bdf8"], ["Rehab", "#a78bfa"]],
-  marqueeTwo: ["Discipline", "Consistency", "Recovery", "Motivation", "Training"],
+  marqueeOne: { words: ["Strength", "Fat Loss", "Muscle", "Mobility", "Posture", "Rehab"], stars: [["#b6e332","#ffb020","#ff7a59","#55a7ff","#a78bfa","#ff5c8a"],["#2fd4c4","#b6e332","#ffb020","#ff7a59","#55a7ff","#a78bfa"]] },
+  marqueeTwo: { words: ["Discipline", "Consistency", "Recovery", "Motivation", "Training"], stars: [["#ff5c8a","#2fd4c4","#b6e332","#ffb020","#ff7a59"],["#55a7ff","#a78bfa","#ff5c8a","#2fd4c4","#b6e332"]] },
   stats: [
-    { label: "Years of coaching", value: "5", suffix: "+", foot: "Structured, personalised coaching — in person, in Dubai.", icon: "clock", color: "#a3e635" },
-    { label: "Training disciplines", value: "06", foot: "Strength to rehab — one system, built around you.", icon: "dumbbell", color: "#2fbf8f" },
-    { label: "Professional certifications", value: "04", suffix: "+", foot: "Science-based training, supported by formal education.", icon: "award", color: "#f5a623" },
-    { label: "Personal coaching", value: "1", suffix: ":1", foot: "Every session planned for your body, goals and lifestyle.", icon: "user", color: "#38bdf8" },
+    { label: "Years of coaching", value: "5", suffix: "+", foot: "Structured, personalised coaching — in person, in Dubai.", icon: "clock", color: "#b6e332" },
+    { label: "Training disciplines", value: "06", foot: "Strength to rehab — one system, built around you.", icon: "dumbbell", color: "#ffb020" },
+    { label: "Professional certifications", value: "04", suffix: "+", foot: "Science-based training, supported by formal education.", icon: "award", color: "#a78bfa" },
+    { label: "Personal coaching", value: "1", suffix: ":1", foot: "Every session planned for your body, goals and lifestyle.", icon: "user", color: "#55a7ff" },
   ],
   // Core Training cards. color + icon drive the card overlay, popup theme
   // and goal-picker row. Popup copy is first-person from Ankit, based on
@@ -30,7 +30,7 @@ export const site = {
     {
       top: "Personal Training", title: "Strength & Conditioning",
       copy: "Real, usable strength — progressive, structured programming.",
-      img: "/images/strength.jpg", icon: "dumbbell", color: "#a3e635",
+      img: "/images/strength.jpg", icon: "dumbbell", color: "#b6e332",
       popup: {
         intro: "I build your strength the structured way — proper movement first, then progressive load your body can actually adapt to. No random workouts, no ego lifting.",
         steps: [
@@ -45,7 +45,7 @@ export const site = {
     {
       top: "Fat Loss", title: "Fat Loss Coaching",
       copy: "Sustainable fat loss. No crash diets, no quick fixes.",
-      img: "/images/fat-loss.jpg", icon: "flame", color: "#f5a623",
+      img: "/images/fat-loss.jpg", icon: "flame", color: "#ffb020",
       popup: {
         intro: "I coach fat loss you can keep. We train to protect your muscle, build habits around your real life, and lose fat at a pace that lasts — no crash diets, no quick fixes.",
         steps: [
@@ -60,7 +60,7 @@ export const site = {
     {
       top: "Muscle", title: "Muscle Building",
       copy: "Lean muscle with the right stimulus, progression and recovery.",
-      img: "/images/muscle.jpg", icon: "bolt", color: "#ff6b57",
+      img: "/images/muscle.jpg", icon: "bolt", color: "#ff7a59",
       popup: {
         intro: "I build lean muscle with the right stimulus, honest progression and proper recovery. Every session has a purpose, and every week builds on the last.",
         steps: [
@@ -75,7 +75,7 @@ export const site = {
     {
       top: "Posture", title: "Posture Correction",
       copy: "Undo the desk. Rebuild balanced, confident posture.",
-      img: "/images/posture.jpg", icon: "posture", color: "#38bdf8",
+      img: "/images/posture.jpg", icon: "posture", color: "#55a7ff",
       popup: {
         intro: "I undo what the desk does to you. We strengthen what's weak, open what's tight, and rebuild balanced, confident posture you don't have to think about.",
         steps: [
@@ -90,7 +90,7 @@ export const site = {
     {
       top: "Mobility", title: "Mobility Training",
       copy: "Move freely and pain-free, joint by joint.",
-      img: "/images/mobility.jpg", icon: "waves", color: "#22d3ee",
+      img: "/images/mobility.jpg", icon: "waves", color: "#2fd4c4",
       popup: {
         intro: "I help you move freely and pain-free, joint by joint. Better mobility means better training, better posture and a body that feels younger than it is.",
         steps: [
@@ -119,9 +119,9 @@ export const site = {
     },
   ],
   principles: [
-    ["Built Around You", "Your body, your goals, your lifestyle. The plan adapts to you — not the other way around.", "user", "#a3e635"],
-    ["Proper Movement First", "Every exercise chosen and taught for how your body actually moves.", "compass", "#38bdf8"],
-    ["Structured Progression", "Planned steps forward — keep improving without plateauing or burning out.", "trending", "#f5a623"],
+    ["Built Around You", "Your body, your goals, your lifestyle. The plan adapts to you — not the other way around.", "user", "#ff7a59"],
+    ["Proper Movement First", "Every exercise chosen and taught for how your body actually moves.", "compass", "#55a7ff"],
+    ["Structured Progression", "Planned steps forward — keep improving without plateauing or burning out.", "trending", "#b6e332"],
     ["Injury Prevention", "Safe, effective, science-based training that protects your joints while you get stronger.", "shield", "#a78bfa"],
   ],
   certifications: [
@@ -142,10 +142,10 @@ export const site = {
   ],
   // [label, whatsapp goal text, icon, colour]
   goals: [
-    ["Fat Loss", "fat loss", "flame", "#f5a623"],
-    ["Build Muscle", "building muscle", "bolt", "#ff6b57"],
-    ["Strength", "strength & conditioning", "dumbbell", "#a3e635"],
-    ["Mobility & Posture", "mobility and posture correction", "waves", "#22d3ee"],
+    ["Fat Loss", "fat loss", "flame", "#ffb020"],
+    ["Build Muscle", "building muscle", "bolt", "#ff7a59"],
+    ["Strength", "strength & conditioning", "dumbbell", "#b6e332"],
+    ["Mobility & Posture", "mobility and posture correction", "waves", "#55a7ff"],
     ["Rehab Training", "rehabilitation-based training", "heart", "#a78bfa"],
   ],
 };

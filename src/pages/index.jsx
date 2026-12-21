@@ -6,33 +6,30 @@ import ContactBar from "@/components/ContactBar";
 import Icon from "@/components/Icons";
 import TrainingPopup from "@/components/TrainingPopup";
 
-function Label({ children }) {
+function Label({ children, arrow }) {
   return (
     <p className="label">
-      <span aria-hidden="true">↗</span> {children}
+      <span aria-hidden="true" style={arrow ? { color: arrow } : undefined}>↗</span> {children}
     </p>
   );
 }
 
-function Marquee({ words, dark }) {
-  const half = (
+function Marquee({ data, dark }) {
+  const half = (stars) => (
     <span className="marquee-half">
-      {words.map((w) => {
-        const [word, color] = Array.isArray(w) ? w : [w, null];
-        return (
-          <span key={word} className="marquee-word">
-            <span style={color ? { color } : undefined}>{word}</span>{" "}
-            <span className="marquee-star" aria-hidden="true">✦</span>
-          </span>
-        );
-      })}
+      {data.words.map((word, i) => (
+        <span key={word} className="marquee-word">
+          {word}
+          <span className="marquee-star" style={{ color: stars[i] }} aria-hidden="true">✦</span>
+        </span>
+      ))}
     </span>
   );
   return (
     <div className={`marquee${dark ? " dark" : ""}`} aria-hidden="true">
       <div className="marquee-track">
-        {half}
-        {half}
+        {half(data.stars[0])}
+        {half(data.stars[1])}
       </div>
     </div>
   );
@@ -99,7 +96,7 @@ export default function Home() {
         {/* Hero */}
         <section className="hero">
           <div className="hero-copy">
-            <Label>{site.hero.label}</Label>
+            <Label arrow="#2fbf8f">{site.hero.label}</Label>
             <h1 className="display hero-type">
               <span className="bright">Strong</span>
               <span>Is A</span>
@@ -136,10 +133,10 @@ export default function Home() {
                 <br />
                 Adhana
               </span>
-              <span className="hero-caption-role bright">
-                Founder &amp; CEO
+              <span className="hero-caption-role">
+                <span className="bright">Founder &amp; CEO</span>
                 <br />
-                Adhana Wellness
+                <span className="bright">Adhana Wellness</span>
               </span>
             </figcaption>
             <span className="hero-side" aria-hidden="true">
@@ -148,15 +145,15 @@ export default function Home() {
           </figure>
         </section>
 
-        <Marquee words={site.marqueeOne} />
+        <Marquee data={site.marqueeOne} />
 
         {/* The Coach */}
         <section className="section" id="coach">
           <div className="sec-head">
             <div>
-              <Label>The Coach</Label>
+              <Label arrow="#ffb020">The Coach</Label>
               <h2 className="display h2">
-                <span className="bright">Train Harder,</span>
+                <span style={{ color: "#b6e332" }}>Train Harder,</span>
                 <br />
                 Become Stronger
               </h2>
@@ -188,9 +185,9 @@ export default function Home() {
         <section className="section training" id="training">
           <div className="sec-head">
             <div>
-              <Label>Core Training</Label>
+              <Label arrow="#2fd4c4">Core Training</Label>
               <h2 className="display h2">
-                <span className="bright">Everything You Need</span>
+                <span style={{ color: "#2fd4c4" }}>Everything You Need</span>
                 <br />
                 To Get Stronger
               </h2>
@@ -228,17 +225,17 @@ export default function Home() {
           </div>
         </section>
 
-        <Marquee words={site.marqueeTwo} dark />
+        <Marquee data={site.marqueeTwo} dark />
 
         {/* The Approach */}
         <section className="section" id="approach">
           <div className="sec-head">
             <div>
-              <Label>The Approach</Label>
+              <Label arrow="#a78bfa">The Approach</Label>
               <h2 className="display h2">
                 Personalised.
                 <br />
-                <span className="bright">Biomechanics-Based.</span>
+                <span style={{ color: "#a78bfa" }}>Biomechanics-Based.</span>
               </h2>
             </div>
             <p className="sec-intro">
@@ -270,7 +267,7 @@ export default function Home() {
               <p className="display goal-line">
                 Train Smarter. Move Better.
                 <br />
-                <span className="outline">Last Longer.</span>
+                <span className="outline outline-violet">Last Longer.</span>
               </p>
             </div>
           </div>
@@ -280,7 +277,7 @@ export default function Home() {
         <section className="section credentials" id="credentials">
           <div className="sec-head">
             <div>
-              <Label>Credentials &amp; Results</Label>
+              <Label arrow="#f5f9f8">Credentials &amp; Results</Label>
               <h2 className="display h2">
                 Train Like
                 <br />
@@ -298,7 +295,6 @@ export default function Home() {
               <ul className="cred-list">
                 {site.certifications.map(([name, small], i) => (
                   <li key={name}>
-                    <span className="cred-icon"><Icon name="award" size={17} /></span>
                     <span className="cred-num">0{i + 1}</span>
                     <span>
                       {name}
@@ -320,7 +316,7 @@ export default function Home() {
               </ul>
             </div>
             <figure className="cred-photo">
-              <img className="colour" src="/images/portrait.jpg" alt="Ankit Adhana, coach" loading="lazy" />
+              <img className="colour" src="/images/portrait.jpg" alt="Ankit Adhana, coach" />
               <span className="photo-tag dark">
                 Ankit Adhana <span className="bright">/ Coach</span>
               </span>
@@ -334,9 +330,9 @@ export default function Home() {
         <section className="section contact" id="contact">
           <div className="sec-head">
             <div>
-              <Label>Start Now</Label>
+              <Label arrow="#b6e332">Start Now</Label>
               <h2 className="display h2">
-                <span className="bright">Pick Your Goal.</span>
+                <span style={{ color: "#ff7a59" }}>Pick Your Goal.</span>
                 <br />
                 Say Hello.
               </h2>
@@ -382,19 +378,19 @@ export default function Home() {
 
           <div className="contact-meta">
             <span>
-              WhatsApp{" "}
+              <span className="meta-icon" style={{ color: "#b6e332" }}><Icon name="message" size={14} /></span> WhatsApp{" "}
               <button type="button" className="copy-num" onClick={copyNumber}>
                 {site.whatsappDisplay}
               </button>
               {copied && <span className="copied"> Copied</span>}
             </span>
             <span>
-              Instagram{" "}
+              <span className="meta-icon" style={{ color: "#ff5c8a" }}><Icon name="instagram" size={14} /></span> Instagram{" "}
               <a href={site.instagram} target="_blank" rel="noreferrer">
                 {site.instagramHandle}
               </a>
             </span>
-            <span>{site.location}</span>
+            <span><span className="meta-icon" style={{ color: "#ffb020" }}><Icon name="pin" size={14} /></span> {site.location}</span>
           </div>
         </section>
       </main>
@@ -426,8 +422,8 @@ export default function Home() {
           <div>
             <p className="footer-label">Connect</p>
             <div className="footer-links">
-              <a href={wa} target="_blank" rel="noreferrer"><Icon name="message" size={16} /> WhatsApp</a>
-              <a href={site.instagram} target="_blank" rel="noreferrer"><Icon name="instagram" size={16} /> Instagram</a>
+              <a href={wa} target="_blank" rel="noreferrer"><span style={{ color: "#b6e332", display: "inline-flex" }}><Icon name="message" size={16} /></span> WhatsApp</a>
+              <a href={site.instagram} target="_blank" rel="noreferrer"><span style={{ color: "#ff5c8a", display: "inline-flex" }}><Icon name="instagram" size={16} /></span> Instagram</a>
             </div>
             <p className="footer-note">
               {site.whatsappDisplay}
@@ -437,7 +433,7 @@ export default function Home() {
           </div>
         </div>
         <div className="display wordmark" aria-hidden="true">
-          Adhana Wellness<span className="bright">.</span>
+          Adhana <span className="bright">Wellness</span>.
         </div>
         <div className="footer-bottom">
           <span>© 2026 Adhana Wellness</span>

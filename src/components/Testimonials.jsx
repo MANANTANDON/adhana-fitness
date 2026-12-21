@@ -104,7 +104,7 @@ export default function Testimonials() {
           {items.map((t, i) => (
             <figure
               key={t.category}
-              className={`slide${t.filled ? " filled" : ""}${i === index ? " is-active" : ""}`}
+              className={`slide${t.filled ? " filled" : ""}${i === index ? " is-active" : ""}`} style={{ "--c": t.filled ? "#f5f9f8" : "#2fbf8f" }}
               aria-hidden={i !== index}
             >
               <div className="slide-top">
