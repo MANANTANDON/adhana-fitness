@@ -9,7 +9,10 @@ import TrainingPopup from "@/components/TrainingPopup";
 function Label({ children, arrow }) {
   return (
     <p className="label">
-      <span aria-hidden="true" style={arrow ? { color: arrow } : undefined}>↗</span> {children}
+      <span aria-hidden="true" style={arrow ? { color: arrow } : undefined}>
+        ↗
+      </span>{" "}
+      {children}
     </p>
   );
 }
@@ -20,7 +23,13 @@ function Marquee({ data, dark }) {
       {data.words.map((word, i) => (
         <span key={word} className="marquee-word">
           {word}
-          <span className="marquee-star" style={{ color: stars[i] }} aria-hidden="true">✦</span>
+          <span
+            className="marquee-star"
+            style={{ color: stars[i] }}
+            aria-hidden="true"
+          >
+            ✦
+          </span>
         </span>
       ))}
     </span>
@@ -74,17 +83,21 @@ export default function Home() {
 
       <header className="header">
         <a className="brand" href="#top">
-          <img className="brand-logo" src="/images/logo.png" alt="Adhana Wellness logo" />
+          <img
+            className="brand-logo"
+            src="/images/logo.png"
+            alt="Adhana Wellness logo"
+          />
           <span className="brand-name display">
             Adhana <span className="bright">Wellness</span>
           </span>
-          <small className="brand-small">
-            Dubai, UAE
-          </small>
+          <small className="brand-small">Dubai, UAE</small>
         </a>
         <nav className="nav" aria-label="Sections">
           {site.nav.map(([label, href]) => (
-            <a key={href} href={href}>{label}</a>
+            <a key={href} href={href}>
+              {label}
+            </a>
           ))}
         </nav>
         <a className="header-cta" href={wa} target="_blank" rel="noreferrer">
@@ -106,10 +119,20 @@ export default function Home() {
               <strong>Ankit Adhana.</strong> {site.hero.sub}
             </p>
             <div className="hero-actions">
-              <a className="btn btn-green btn-wa" href={wa} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn-green btn-wa"
+                href={wa}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <Icon name="message" size={16} /> Chat on WhatsApp
               </a>
-              <a className="btn btn-ghost btn-ig" href={site.instagram} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn-ghost btn-ig"
+                href={site.instagram}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <Icon name="instagram" size={16} /> @adhana.wellness
               </a>
             </div>
@@ -160,15 +183,23 @@ export default function Home() {
             </div>
             <p className="sec-intro">
               Real transformation comes from{" "}
-              <strong>consistency, proper guidance and the right training system</strong>{" "}
+              <strong>
+                consistency, proper guidance and the right training system
+              </strong>{" "}
               — not a generic plan copied off the internet.
             </p>
           </div>
           <div className="stats-grid">
             {site.stats.map((s) => (
-              <div key={s.label} className="stat-cell" style={{ "--c": s.color }}>
+              <div
+                key={s.label}
+                className="stat-cell"
+                style={{ "--c": s.color }}
+              >
                 <span className="stat-top">
-                  <span className="icon-badge"><Icon name={s.icon} size={20} /></span>
+                  <span className="icon-badge">
+                    <Icon name={s.icon} size={20} />
+                  </span>
                   <span className="stat-label">{s.label}</span>
                 </span>
                 <span className="display stat-num">
@@ -193,8 +224,8 @@ export default function Home() {
               </h2>
             </div>
             <p className="sec-intro">
-              Starting out, returning after a break, or pushing for the next level —{" "}
-              <strong>your programme starts where you are now.</strong>
+              Starting out, returning after a break, or pushing for the next
+              level — <strong>your programme starts where you are now.</strong>
             </p>
           </div>
           <div className="services-grid">
@@ -208,16 +239,25 @@ export default function Home() {
                 aria-haspopup="dialog"
                 aria-label={`${s.title} — how Ankit will train you`}
               >
-                <img className="colour" src={s.img} alt={s.title} loading="lazy" />
+                <img
+                  className="colour"
+                  src={s.img}
+                  alt={s.title}
+                  loading="lazy"
+                />
                 <span className="service-top">
                   <span className="service-chip">{s.top}</span>
-                  <span className="icon-badge service-icon"><Icon name={s.icon} size={19} /></span>
+                  <span className="icon-badge service-icon">
+                    <Icon name={s.icon} size={19} />
+                  </span>
                 </span>
                 <span className="service-bottom">
                   <span className="service-num">/ 0{i + 1}</span>
                   <span className="display service-title">{s.title}</span>
                   <span className="service-copy">{s.copy}</span>
-                  <span className="service-hint">How I&apos;ll train you <Icon name="arrow" size={13} /></span>
+                  <span className="service-hint">
+                    How I&apos;ll train you <Icon name="arrow" size={13} />
+                  </span>
                 </span>
                 <span className="service-bar" aria-hidden="true" />
               </button>
@@ -240,21 +280,34 @@ export default function Home() {
             </div>
             <p className="sec-intro">
               No generic workout plans.{" "}
-              <strong>Proper movement, injury prevention and structured progression</strong>{" "}
+              <strong>
+                Proper movement, injury prevention and structured progression
+              </strong>{" "}
               — so results actually last.
             </p>
           </div>
           <div className="approach-grid">
             <figure className="approach-photo">
-              <img className="colour" src="/images/train.jpg" alt="Ankit Adhana training" loading="lazy" />
+              <img
+                className="colour"
+                src="/images/train.jpg"
+                alt="Ankit Adhana training"
+                loading="lazy"
+              />
               <span className="photo-tag">Built for results</span>
             </figure>
             <div>
               <div className="principles">
                 {site.principles.map(([title, copy, icon, color], i) => (
-                  <div key={title} className="principle" style={{ "--c": color }}>
+                  <div
+                    key={title}
+                    className="principle"
+                    style={{ "--c": color }}
+                  >
                     <span className="principle-side">
-                      <span className="icon-badge"><Icon name={icon} size={19} /></span>
+                      <span className="icon-badge">
+                        <Icon name={icon} size={19} />
+                      </span>
                       <span className="display principle-num">0{i + 1}</span>
                     </span>
                     <div>
@@ -310,17 +363,19 @@ export default function Home() {
                 {site.results.map((r) => (
                   <li key={r}>
                     <span>{r}</span>
-                    <span className="tick" aria-hidden="true"><Icon name="check" size={13} /></span>
+                    <span className="tick" aria-hidden="true">
+                      <Icon name="check" size={13} />
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
-            <figure className="cred-photo">
+            {/* <figure className="cred-photo">
               <img className="colour" src="/images/portrait.jpg" alt="Ankit Adhana, coach" />
               <span className="photo-tag dark">
                 Ankit Adhana <span className="bright">/ Coach</span>
               </span>
-            </figure>
+            </figure> */}
           </div>
         </section>
 
@@ -357,40 +412,65 @@ export default function Home() {
                 >
                   <span className="goal-num">/ 0{i + 1}</span>
                   <span className="goal-main">
-                    <span className="icon-badge goal-icon"><Icon name={icon} size={20} /></span>
+                    <span className="icon-badge goal-icon">
+                      <Icon name={icon} size={20} />
+                    </span>
                     <span className="display goal-name">{label}</span>
                   </span>
-                  <span className="goal-arrow" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+                  <span className="goal-arrow" aria-hidden="true">
+                    <Icon name="arrow" size={20} />
+                  </span>
                 </button>
               );
             })}
           </div>
 
           <div className="contact-actions">
-            <a className="btn btn-green btn-wa" href={wa} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-green btn-wa"
+              href={wa}
+              target="_blank"
+              rel="noreferrer"
+            >
               <Icon name="message" size={16} />{" "}
               {goal ? `Message Ankit — ${goal[1]}` : "Message on WhatsApp"}
             </a>
-            <a className="btn btn-ghost btn-ig" href={site.instagram} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-ghost btn-ig"
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer"
+            >
               <Icon name="instagram" size={16} /> DM on Instagram
             </a>
           </div>
 
           <div className="contact-meta">
             <span>
-              <span className="meta-icon" style={{ color: "#b6e332" }}><Icon name="message" size={14} /></span> WhatsApp{" "}
+              <span className="meta-icon" style={{ color: "#b6e332" }}>
+                <Icon name="message" size={14} />
+              </span>{" "}
+              WhatsApp{" "}
               <button type="button" className="copy-num" onClick={copyNumber}>
                 {site.whatsappDisplay}
               </button>
               {copied && <span className="copied"> Copied</span>}
             </span>
             <span>
-              <span className="meta-icon" style={{ color: "#ff5c8a" }}><Icon name="instagram" size={14} /></span> Instagram{" "}
+              <span className="meta-icon" style={{ color: "#ff5c8a" }}>
+                <Icon name="instagram" size={14} />
+              </span>{" "}
+              Instagram{" "}
               <a href={site.instagram} target="_blank" rel="noreferrer">
                 {site.instagramHandle}
               </a>
             </span>
-            <span><span className="meta-icon" style={{ color: "#ffb020" }}><Icon name="pin" size={14} /></span> {site.location}</span>
+            <span>
+              <span className="meta-icon" style={{ color: "#ffb020" }}>
+                <Icon name="pin" size={14} />
+              </span>{" "}
+              {site.location}
+            </span>
           </div>
         </section>
       </main>
@@ -399,13 +479,18 @@ export default function Home() {
         <div className="footer-top">
           <div>
             <span className="footer-brand">
-              <img className="footer-logo" src="/images/logo.png" alt="Adhana Wellness logo" />
+              <img
+                className="footer-logo"
+                src="/images/logo.png"
+                alt="Adhana Wellness logo"
+              />
               <span className="display footer-brand-name">
                 Adhana <span className="bright">Wellness</span>
               </span>
             </span>
             <p className="footer-note">
-              Personal training by Ankit Adhana — founder of Adhana Wellness. Begin your journey.
+              Personal training by Ankit Adhana — founder of Adhana Wellness.
+              Begin your journey.
             </p>
           </div>
           <div>
@@ -416,14 +501,26 @@ export default function Home() {
               <a href="#approach">Approach</a>
               <a href="#credentials">Credentials</a>
               <a href="#testimonials">Testimonials</a>
-              <a href="#contact" className="hot">Start Now</a>
+              <a href="#contact" className="hot">
+                Start Now
+              </a>
             </nav>
           </div>
           <div>
             <p className="footer-label">Connect</p>
             <div className="footer-links">
-              <a href={wa} target="_blank" rel="noreferrer"><span style={{ color: "#b6e332", display: "inline-flex" }}><Icon name="message" size={16} /></span> WhatsApp</a>
-              <a href={site.instagram} target="_blank" rel="noreferrer"><span style={{ color: "#ff5c8a", display: "inline-flex" }}><Icon name="instagram" size={16} /></span> Instagram</a>
+              <a href={wa} target="_blank" rel="noreferrer">
+                <span style={{ color: "#b6e332", display: "inline-flex" }}>
+                  <Icon name="message" size={16} />
+                </span>{" "}
+                WhatsApp
+              </a>
+              <a href={site.instagram} target="_blank" rel="noreferrer">
+                <span style={{ color: "#ff5c8a", display: "inline-flex" }}>
+                  <Icon name="instagram" size={16} />
+                </span>{" "}
+                Instagram
+              </a>
             </div>
             <p className="footer-note">
               {site.whatsappDisplay}
@@ -443,7 +540,11 @@ export default function Home() {
       </footer>
 
       <ContactBar goal={goal ? goal[1] : null} />
-      <TrainingPopup index={popup} onClose={() => setPopup(null)} onNav={navPopup} />
+      <TrainingPopup
+        index={popup}
+        onClose={() => setPopup(null)}
+        onNav={navPopup}
+      />
     </div>
   );
 }
