@@ -1289,3 +1289,59 @@ body { background: #06110c; color: #f5f9f8; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* ===== 22 Dec 2026 button sync (approved CTA treatment) =====
+   WhatsApp + Instagram pair, wherever it appears (hero, Start Now,
+   Core Training popups, mobile sticky bar): plain white background,
+   dark text, small platform-colour icon. Instagram gets its theme
+   gradient only on hover, with white text/icon. Nothing else changes. */
+.btn-wa,
+.btn-ig,
+.popup-ctas .popup-wa,
+.popup-ctas .popup-ig,
+.bar-wa,
+.bar-ig {
+  background: #ffffff;
+  background-image: none;
+  color: #06110c;
+  border-color: #ffffff;
+  box-shadow: none;
+}
+/* Hairline divider so the white pair still reads as two buttons */
+.hero-actions .btn-ig,
+.contact-actions .btn-ig,
+.popup-ctas .popup-ig,
+.bar-ig {
+  border-left: 1px solid rgba(6, 17, 12, 0.16);
+}
+/* Platform-colour icons on white */
+.btn-wa svg,
+.popup-wa svg,
+.bar-wa svg { color: #1faa55; }
+.btn-ig svg,
+.popup-ig svg,
+.bar-ig svg { color: #d62976; }
+/* WhatsApp stays plain white on hover */
+.btn-wa:hover,
+.popup-ctas .popup-wa:hover,
+.bar-wa:hover {
+  background: #ffffff;
+  background-image: none;
+  color: #06110c;
+  border-color: #ffffff;
+}
+/* Instagram gradient only on hover, white text + icon */
+.btn-ig:hover,
+.popup-ctas .popup-ig:hover,
+.bar-ig:hover {
+  background: #d62976;
+  background-image: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  color: #ffffff;
+  border-color: transparent;
+}
+.btn-ig:hover svg,
+.popup-ig:hover svg,
+.bar-ig:hover svg { color: #ffffff; }
+@media (max-width: 860px) {
+  .hero-actions .btn-ig { border-left: 1px solid rgba(6, 17, 12, 0.16); }
+}

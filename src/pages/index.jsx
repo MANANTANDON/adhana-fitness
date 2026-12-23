@@ -106,10 +106,10 @@ export default function Home() {
               <strong>Ankit Adhana.</strong> {site.hero.sub}
             </p>
             <div className="hero-actions">
-              <a className="btn btn-green" href={wa} target="_blank" rel="noreferrer">
+              <a className="btn btn-green btn-wa" href={wa} target="_blank" rel="noreferrer">
                 <Icon name="message" size={16} /> Chat on WhatsApp
               </a>
-              <a className="btn btn-ghost" href={site.instagram} target="_blank" rel="noreferrer">
+              <a className="btn btn-ghost btn-ig" href={site.instagram} target="_blank" rel="noreferrer">
                 <Icon name="instagram" size={16} /> @adhana.wellness
               </a>
             </div>
@@ -367,11 +367,11 @@ export default function Home() {
           </div>
 
           <div className="contact-actions">
-            <a className="btn btn-green" href={wa} target="_blank" rel="noreferrer">
+            <a className="btn btn-green btn-wa" href={wa} target="_blank" rel="noreferrer">
               <Icon name="message" size={16} />{" "}
               {goal ? `Message Ankit — ${goal[1]}` : "Message on WhatsApp"}
             </a>
-            <a className="btn btn-ghost" href={site.instagram} target="_blank" rel="noreferrer">
+            <a className="btn btn-ghost btn-ig" href={site.instagram} target="_blank" rel="noreferrer">
               <Icon name="instagram" size={16} /> DM on Instagram
             </a>
           </div>
