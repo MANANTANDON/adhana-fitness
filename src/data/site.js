@@ -87,7 +87,7 @@ export const site = {
       color: "#b6e332",
       popup: {
         intro:
-          "Build strength through a structured approach that prioritises proper technique, progressive training and consistent improvement. Every workout has a purpose — helping you become stronger, fitter and more capable.",
+          "Build strength through a structured approach that prioritises proper technique, progressive training and consistent improvement. Every workout has a purpose helping you become stronger, fitter and more capable.",
         steps: [
           [
             "Understand your starting point",
@@ -323,17 +323,17 @@ export const site = {
   ],
   certifications: [
     ["K11 School of Fitness Sciences", ""],
-    ["Mission India Fit Institute", "MIFI"],
+    ["Mission India Fit Institute (MIFI)", ""],
     ["Rehabilitation Training Certification", ""],
     ["PN Nutrition Certification", ""],
-    ["Pilates-Based Training", "Practical experience"],
+    ["Pilates-Based Training Experience", ""],
   ],
   results: [
-    "Sustainable fat loss",
-    "Lean muscle development",
-    "Improved strength & mobility",
-    "Better posture & movement",
-    "More energy, better fitness",
+    "Sustainable Fat Loss",
+    "Lean Muscle Development",
+    "Strength & Mobility",
+    "Better Posture & Movement",
+    "Improved Fitness & Energy",
   ],
   // PLACEHOLDERS ONLY — replace with real client stories before sharing,
   // or set showTestimonials: false to hide the section.

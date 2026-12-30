@@ -255,7 +255,7 @@ export default function Home() {
             </div>
             <p className="sec-intro">
               Whether you're starting your fitness journey, working towards a
-              specific goal or looking to take your performance further —{" "}
+              specific goal or looking to take your performance further,{" "}
               <strong>we build a training approach around you.</strong>
               <br />
               <br />{" "}
@@ -379,7 +379,7 @@ export default function Home() {
               <Label arrow="#f5f9f8">Credentials &amp; Results</Label>
               <h2 className="display h2">WHERE KNOWLEDGE MEETS PERFORMANCE.</h2>
             </div>
-            <p className="sec-intro light">
+            <p className="sec-intro-two light">
               Professional knowledge. Practical experience. Structured training
               designed to help you move better, build strength and achieve
               lasting fitness results.

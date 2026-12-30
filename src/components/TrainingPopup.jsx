@@ -60,7 +60,6 @@ export default function TrainingPopup({ index, onClose, onNav }) {
               <Icon name="x" size={18} />
             </button>
           </div>
-          <p className="popup-num">/ 0{index + 1} — How I&apos;ll train you</p>
           <h3 className="display popup-title">{service.title}</h3>
           <p className="popup-intro">{service.popup.intro}</p>
           <ol className="popup-steps">
@@ -76,7 +75,9 @@ export default function TrainingPopup({ index, onClose, onNav }) {
           </ol>
           <div className="popup-focus">
             {service.popup.focus.map((f) => (
-              <span key={f} className="popup-focus-chip">{f}</span>
+              <span key={f} className="popup-focus-chip">
+                {f}
+              </span>
             ))}
           </div>
           <div className="popup-nav">
