@@ -9,120 +9,317 @@ export const site = {
   whatsappDisplay: "+971 52 882 3702",
   instagram: "https://www.instagram.com/adhana.wellness/",
   instagramHandle: "@adhana.wellness",
-  nav: [["Coach", "#coach"], ["Training", "#training"], ["Approach", "#approach"], ["Credentials", "#credentials"]],
+  nav: [
+    ["Coach", "#coach"],
+    ["Training", "#training"],
+    ["Approach", "#approach"],
+    ["Credentials", "#credentials"],
+  ],
   hero: {
     label: "Personal Training — Dubai",
-    sub: "Five years coaching people to build strength, lose fat and move better — structured, personalised training built around your body and your life.",
-    meta: [["5+", "Years coaching"], ["06", "Disciplines"], ["1:1", "In person — Dubai"]],
+    lede: "And it takes more than just showing up.",
+    sub: "At Adhana Wellness, we believe fitness is built through intelligent training, consistency and the right guidance.",
+    subTwo:
+      "Led by Ankit Adhana, we create personalised training programmes designed around your body, your goals and your lifestyle to help you build strength, improve performance and achieve lasting results.",
+    tagline: "Adhana Wellness — We Make A Difference.",
+    meta: [
+      ["5+", "Years coaching"],
+      ["06", "Disciplines"],
+      ["1:1", "In person — Dubai"],
+    ],
   },
-  marqueeOne: { words: ["Strength", "Fat Loss", "Muscle", "Mobility", "Posture", "Rehab"], stars: [["#b6e332","#ffb020","#ff7a59","#55a7ff","#a78bfa","#ff5c8a"],["#2fd4c4","#b6e332","#ffb020","#ff7a59","#55a7ff","#a78bfa"]] },
-  marqueeTwo: { words: ["Discipline", "Consistency", "Recovery", "Motivation", "Training"], stars: [["#ff5c8a","#2fd4c4","#b6e332","#ffb020","#ff7a59"],["#55a7ff","#a78bfa","#ff5c8a","#2fd4c4","#b6e332"]] },
+  marqueeOne: {
+    words: ["Strength", "Fat Loss", "Muscle", "Mobility", "Posture", "Rehab"],
+    stars: [
+      ["#b6e332", "#ffb020", "#ff7a59", "#55a7ff", "#a78bfa", "#ff5c8a"],
+      ["#2fd4c4", "#b6e332", "#ffb020", "#ff7a59", "#55a7ff", "#a78bfa"],
+    ],
+  },
+  marqueeTwo: {
+    words: ["Discipline", "Consistency", "Recovery", "Motivation", "Training"],
+    stars: [
+      ["#ff5c8a", "#2fd4c4", "#b6e332", "#ffb020", "#ff7a59"],
+      ["#55a7ff", "#a78bfa", "#ff5c8a", "#2fd4c4", "#b6e332"],
+    ],
+  },
   stats: [
-    { label: "Years of coaching", value: "5", suffix: "+", foot: "Structured, personalised coaching — in person, in Dubai.", icon: "clock", color: "#b6e332" },
-    { label: "Training disciplines", value: "06", foot: "Strength to rehab — one system, built around you.", icon: "dumbbell", color: "#ffb020" },
-    { label: "Professional certifications", value: "04", suffix: "+", foot: "Science-based training, supported by formal education.", icon: "award", color: "#a78bfa" },
-    { label: "Personal coaching", value: "1", suffix: ":1", foot: "Every session planned for your body, goals and lifestyle.", icon: "user", color: "#55a7ff" },
+    {
+      label: "YEARS OF COACHING",
+      value: "5",
+      suffix: "+",
+      foot: "Structured and personalised coaching focused on strength, fitness and sustainable transformation.",
+      icon: "clock",
+      color: "#b6e332",
+    },
+    {
+      label: "TRAINING DISCIPLINES",
+      value: "06",
+      foot: "A versatile approach to training that adapts to your goals, fitness level and individual needs.",
+      icon: "dumbbell",
+      color: "#ffb020",
+    },
+    {
+      label: "PROFESSIONAL CERTIFICATIONS",
+      value: "04",
+      suffix: "+",
+      foot: "Science-backed coaching supported by professional education and continuous learning.",
+      icon: "award",
+      color: "#a78bfa",
+    },
+    {
+      label: "PERSONAL COACHING",
+      value: "1",
+      suffix: ":1",
+      foot: "Every programme is tailored to your body, goals, lifestyle and individual progress.",
+      icon: "user",
+      color: "#55a7ff",
+    },
   ],
   // Core Training cards. color + icon drive the card overlay, popup theme
-  // and goal-picker row. Popup copy is first-person from Ankit, based on
-  // his own material — swap in his exact words here when he sends them.
+  // and goal-picker row. Popup copy supplied by Manan, 30 Dec 2026.
   services: [
     {
-      top: "Personal Training", title: "Strength & Conditioning",
-      copy: "Real, usable strength — progressive, structured programming.",
-      img: "/images/strength.jpg", icon: "dumbbell", color: "#b6e332",
+      top: "Personal Training",
+      title: "STRENGTH & CONDITIONING",
+      copy: "Build strength, endurance and perform at your best.",
+      img: "/images/strength.jpg",
+      icon: "dumbbell",
+      color: "#b6e332",
       popup: {
-        intro: "I build your strength the structured way — proper movement first, then progressive load your body can actually adapt to. No random workouts, no ego lifting.",
+        intro:
+          "Build strength through a structured approach that prioritises proper technique, progressive training and consistent improvement. Every workout has a purpose — helping you become stronger, fitter and more capable.",
         steps: [
-          ["Assess how you move", "We start with your current strength, mobility and training history, so the programme fits your body — not a template."],
-          ["Master the main lifts", "Squat, hinge, push, pull and carry patterns, coached rep by rep until the technique is solid."],
-          ["Progress with structure", "Load, reps and volume increase in planned steps, so you keep getting stronger without plateauing."],
-          ["Protect the joints", "Accessory work and conditioning that build resilient muscles, tendons and posture around the big lifts."],
+          [
+            "Understand your starting point",
+            "We assess your fitness level, strength and movement patterns to create a programme suited to your needs.",
+          ],
+          [
+            "Build the right foundation",
+            "Master essential movements like squats, pushes, pulls and hinges with proper technique.",
+          ],
+          [
+            "Progress with purpose",
+            "Gradually increase weights, repetitions and intensity as your strength improves.",
+          ],
+          [
+            "Develop lasting strength",
+            "Combine resistance and conditioning exercises to improve endurance and overall fitness.",
+          ],
         ],
-        focus: ["Progressive overload", "Technique coaching", "Conditioning", "Injury prevention"],
+        focus: [
+          "Progressive Overload",
+          "Proper Technique & Form",
+          "Strength Development",
+          "Conditioning & Endurance",
+        ],
       },
     },
     {
-      top: "Fat Loss", title: "Fat Loss Coaching",
-      copy: "Sustainable fat loss. No crash diets, no quick fixes.",
-      img: "/images/fat-loss.jpg", icon: "flame", color: "#ffb020",
+      top: "Fat Loss",
+      title: "FAT LOSS COACHING",
+      copy: "Lose fat, preserve muscle and build lasting results.",
+      img: "/images/fat-loss.jpg",
+      icon: "flame",
+      color: "#ffb020",
       popup: {
-        intro: "I coach fat loss you can keep. We train to protect your muscle, build habits around your real life, and lose fat at a pace that lasts — no crash diets, no quick fixes.",
+        intro:
+          "Lose body fat while maintaining muscle and strength. Build sustainable habits through structured training and a realistic approach to nutrition.",
         steps: [
-          ["Set a realistic target", "We look at where you are now and agree a sustainable pace for your body, schedule and lifestyle."],
-          ["Train to keep muscle", "Strength training stays central, so the weight you lose is fat — not the muscle that keeps you strong."],
-          ["Build the habits", "Simple, repeatable nutrition and daily-movement habits you can actually stick to in Dubai life."],
-          ["Track and adjust", "Regular check-ins on progress, energy and consistency, and we adjust the plan before you stall."],
+          [
+            "Set realistic goals",
+            "We assess your current fitness and lifestyle to set achievable fat-loss targets.",
+          ],
+          [
+            "Preserve muscle",
+            "Strength training helps maintain muscle while reducing body fat.",
+          ],
+          [
+            "Build healthier habits",
+            "Develop sustainable eating habits and daily activity that fit your lifestyle.",
+          ],
+          [
+            "Track your progress",
+            "We monitor your progress and adjust your programme to keep you moving forward.",
+          ],
         ],
-        focus: ["Sustainable habits", "Muscle retention", "Nutrition guidance", "Consistency coaching"],
+        focus: [
+          "Sustainable Fat Loss",
+          "Muscle Retention",
+          "Nutrition Guidance",
+          "Consistency & Progression",
+        ],
       },
     },
     {
-      top: "Muscle", title: "Muscle Building",
+      top: "Muscle",
+      title: "MUSCLE BUILDING",
       copy: "Lean muscle with the right stimulus, progression and recovery.",
-      img: "/images/muscle.jpg", icon: "bolt", color: "#ff7a59",
+      img: "/images/muscle.jpg",
+      icon: "bolt",
+      color: "#ff7a59",
       popup: {
-        intro: "I build lean muscle with the right stimulus, honest progression and proper recovery. Every session has a purpose, and every week builds on the last.",
+        intro:
+          "Build lean muscle through structured training, progressive overload and proper recovery. Every session is designed to support consistent growth and strength.",
         steps: [
-          ["Find your starting point", "We assess your current physique, training age and weak points, then set the growth priorities."],
-          ["Train each muscle properly", "Exercise selection and technique that actually target the muscle, with enough volume to grow."],
-          ["Progress every week", "More load, more reps or better execution — planned progression so growth never stalls."],
-          ["Eat and recover to grow", "Nutrition and recovery guidance that supports training, so the work in the gym turns into muscle."],
+          [
+            "Assess your starting point",
+            "We assess your physique, strength and training experience to identify your growth goals.",
+          ],
+          [
+            "Train with precision",
+            "Use targeted exercises and proper technique to stimulate muscle growth.",
+          ],
+          [
+            "Progress consistently",
+            "Gradually increase weights, repetitions and training intensity to keep building muscle.",
+          ],
+          [
+            "Fuel and recover",
+            "Support muscle growth with proper nutrition, recovery and adequate rest.",
+          ],
         ],
-        focus: ["Hypertrophy training", "Progressive overload", "Nutrition for growth", "Recovery"],
+        focus: [
+          "Hypertrophy Training",
+          "Progressive Overload",
+          "Nutrition for Growth",
+          "Recovery",
+        ],
       },
     },
     {
-      top: "Posture", title: "Posture Correction",
-      copy: "Undo the desk. Rebuild balanced, confident posture.",
-      img: "/images/posture.jpg", icon: "posture", color: "#55a7ff",
+      top: "Posture",
+      title: "POSTURE CORRECTION",
+      copy: "Improve alignment, correct imbalances and move better.",
+      img: "/images/posture.jpg",
+      icon: "posture",
+      color: "#55a7ff",
       popup: {
-        intro: "I undo what the desk does to you. We strengthen what's weak, open what's tight, and rebuild balanced, confident posture you don't have to think about.",
+        intro:
+          "Improve your posture through targeted mobility and strengthening exercises. Build better alignment, reduce muscular imbalances and move with greater confidence.",
         steps: [
-          ["Assess your posture", "We look at how you stand, sit and move to find the imbalances causing the slouch or the ache."],
-          ["Open what's tight", "Targeted mobility for the chest, hips and upper back so your body can find a better position."],
-          ["Strengthen what's weak", "Glutes, upper back and core work that holds you upright without effort."],
-          ["Build it into your day", "Simple cues and habits for desk, driving and training, so good posture becomes automatic."],
+          [
+            "Assess your posture",
+            "We evaluate your posture and movement patterns to identify areas that need attention.",
+          ],
+          [
+            "Improve mobility",
+            "Target tight muscles and restricted movement through focused mobility exercises.",
+          ],
+          [
+            "Strengthen key muscles",
+            "Build upper-back, core and glute strength to support better posture.",
+          ],
+          [
+            "Develop better habits",
+            "Apply simple movement habits to maintain better posture throughout your day.",
+          ],
         ],
-        focus: ["Desk posture", "Upper-back strength", "Core stability", "Movement quality"],
+        focus: [
+          "Postural Alignment",
+          "Mobility & Flexibility",
+          "Core Stability",
+          "Muscular Balance",
+        ],
       },
     },
     {
-      top: "Mobility", title: "Mobility Training",
-      copy: "Move freely and pain-free, joint by joint.",
-      img: "/images/mobility.jpg", icon: "waves", color: "#2fd4c4",
+      top: "Mobility",
+      title: "MOBILITY TRAINING",
+      copy: "Improve flexibility, joint mobility and freedom of movement.",
+      img: "/images/mobility.jpg",
+      icon: "waves",
+      color: "#2fd4c4",
       popup: {
-        intro: "I help you move freely and pain-free, joint by joint. Better mobility means better training, better posture and a body that feels younger than it is.",
+        intro:
+          "Improve flexibility and joint movement through targeted exercises. Build better movement control and move with greater freedom and confidence.",
         steps: [
-          ["Test every joint", "We check ankles, hips, spine and shoulders to see exactly where your movement is restricted."],
-          ["Restore the range", "Controlled mobility work that opens stiff joints safely, without forcing anything."],
-          ["Strengthen the new range", "Strength in the positions you gain, so the mobility actually stays with you."],
-          ["Move better everywhere", "We carry it into your lifting and daily life, so you move well under load and at rest."],
+          [
+            "Assess your mobility",
+            "We assess your joint movement and flexibility to identify restrictions.",
+          ],
+          [
+            "Improve your range",
+            "Use controlled exercises to improve joint mobility and movement.",
+          ],
+          [
+            "Build strength through movement",
+            "Strengthen muscles through improved ranges of motion to support better movement.",
+          ],
+          [
+            "Move with confidence",
+            "Apply mobility training to your workouts and everyday activities.",
+          ],
         ],
-        focus: ["Joint mobility", "Flexibility", "Movement quality", "Pain-free training"],
+        focus: [
+          "Joint Mobility",
+          "Flexibility",
+          "Movement Control",
+          "Range of Motion",
+        ],
       },
     },
     {
-      top: "Rehab", title: "Rehabilitation Exercise",
-      copy: "Rebuild strength and confidence after injury or setbacks.",
-      img: "/images/rehab.jpg", icon: "heart", color: "#a78bfa",
+      top: "Rehab",
+      title: "REHABILITATION EXERCISE",
+      copy: "Rebuild strength, restore movement and regain confidence.",
+      img: "/images/rehab.jpg",
+      icon: "heart",
+      color: "#a78bfa",
       popup: {
-        intro: "I rebuild your strength and confidence after injury or setbacks — carefully, progressively, and with proper movement at the centre of everything.",
+        intro:
+          "Rebuild strength and movement after injury through carefully planned exercises. Progress gradually and regain confidence in your everyday movements.",
         steps: [
-          ["Understand the injury", "We start from your history and current limits, and train around what needs protecting."],
-          ["Restore movement first", "Gentle, controlled work to regain range and switch the right muscles back on."],
-          ["Rebuild strength gradually", "Progressive loading the injured area can handle, step by step, without flaring it up."],
-          ["Return with confidence", "We bridge you back to full training, stronger and more aware of how your body moves."],
+          [
+            "Understand your needs",
+            "We assess your movement, training history and limitations to plan suitable exercises.",
+          ],
+          [
+            "Restore movement",
+            "Use controlled exercises to improve mobility and movement in affected areas.",
+          ],
+          [
+            "Rebuild strength",
+            "Gradually increase resistance as your strength and movement improve.",
+          ],
+          [
+            "Regain confidence",
+            "Build towards everyday activities and regular training with greater confidence.",
+          ],
         ],
-        focus: ["Rehab-based exercise", "Gradual loading", "Confidence rebuilding", "Injury prevention"],
+        focus: [
+          "Controlled Movement",
+          "Gradual Progression",
+          "Strength Development",
+          "Functional Mobility",
+        ],
       },
     },
   ],
   principles: [
-    ["Built Around You", "Your body, your goals, your lifestyle. The plan adapts to you — not the other way around.", "user", "#ff7a59"],
-    ["Proper Movement First", "Every exercise chosen and taught for how your body actually moves.", "compass", "#55a7ff"],
-    ["Structured Progression", "Planned steps forward — keep improving without plateauing or burning out.", "trending", "#b6e332"],
-    ["Injury Prevention", "Safe, effective, science-based training that protects your joints while you get stronger.", "shield", "#a78bfa"],
+    [
+      "BUILT AROUND YOU",
+      "Your body, goals and lifestyle shape your programme. Every plan is designed around your individual needs.",
+      "user",
+      "#ff7a59",
+    ],
+    [
+      "MOVEMENT COMES FIRST",
+      "We focus on proper technique and movement quality before increasing intensity.",
+      "compass",
+      "#55a7ff",
+    ],
+    [
+      "PROGRESS WITH PURPOSE",
+      "Every stage of your training builds on the last. Consistent progression leads to lasting results.",
+      "trending",
+      "#b6e332",
+    ],
+    [
+      "TRAIN FOR LONGEVITY",
+      "Build strength, improve mobility and develop better movement habits for the long run.",
+      "shield",
+      "#a78bfa",
+    ],
   ],
   certifications: [
     ["K11 School of Fitness Sciences", ""],
@@ -131,21 +328,51 @@ export const site = {
     ["PN Nutrition Certification", ""],
     ["Pilates-Based Training", "Practical experience"],
   ],
-  results: ["Sustainable fat loss", "Lean muscle development", "Improved strength & mobility", "Better posture & movement", "More energy, better fitness"],
+  results: [
+    "Sustainable fat loss",
+    "Lean muscle development",
+    "Improved strength & mobility",
+    "Better posture & movement",
+    "More energy, better fitness",
+  ],
   // PLACEHOLDERS ONLY — replace with real client stories before sharing,
   // or set showTestimonials: false to hide the section.
   showTestimonials: true,
   testimonials: [
-    { category: "Fat Loss", quote: "[ Client quote goes here — where they started, what changed, and how Ankit kept them consistent. ]", name: "[ Client Name ]", result: "[ Result / timeframe — Dubai ]" },
-    { category: "Strength & Muscle", quote: "[ Client quote goes here — the strength or muscle they built, and what structured coaching unlocked. ]", name: "[ Client Name ]", result: "[ Result / timeframe — Dubai ]", filled: true },
-    { category: "Mobility & Rehab", quote: "[ Client quote goes here — how they move and feel now, and how training rebuilt their confidence. ]", name: "[ Client Name ]", result: "[ Result / timeframe — Dubai ]" },
+    {
+      category: "Fat Loss",
+      quote:
+        "[ Client quote goes here — where they started, what changed, and how Ankit kept them consistent. ]",
+      name: "[ Client Name ]",
+      result: "[ Result / timeframe — Dubai ]",
+    },
+    {
+      category: "Strength & Muscle",
+      quote:
+        "[ Client quote goes here — the strength or muscle they built, and what structured coaching unlocked. ]",
+      name: "[ Client Name ]",
+      result: "[ Result / timeframe — Dubai ]",
+      filled: true,
+    },
+    {
+      category: "Mobility & Rehab",
+      quote:
+        "[ Client quote goes here — how they move and feel now, and how training rebuilt their confidence. ]",
+      name: "[ Client Name ]",
+      result: "[ Result / timeframe — Dubai ]",
+    },
   ],
   // [label, whatsapp goal text, icon, colour]
   goals: [
     ["Fat Loss", "fat loss", "flame", "#ffb020"],
     ["Build Muscle", "building muscle", "bolt", "#ff7a59"],
     ["Strength", "strength & conditioning", "dumbbell", "#b6e332"],
-    ["Mobility & Posture", "mobility and posture correction", "waves", "#55a7ff"],
+    [
+      "Mobility & Posture",
+      "mobility and posture correction",
+      "waves",
+      "#55a7ff",
+    ],
     ["Rehab Training", "rehabilitation-based training", "heart", "#a78bfa"],
   ],
 };
@@ -159,6 +386,7 @@ export function whatsappLink(goal) {
 
 // Prefilled WhatsApp message for a Core Training popup.
 export function whatsappDisciplineLink(title) {
-  const text = `Hi Ankit, I saw ${title} on your website and I'd like to know more about training with you.`;
+  const name = title.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+  const text = `Hi Ankit, I saw ${name} on your website and I'd like to know more about training with you.`;
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }

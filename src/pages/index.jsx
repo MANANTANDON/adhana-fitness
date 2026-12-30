@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import FastMarquee from "react-fast-marquee";
 import Head from "next/head";
 import { site, whatsappLink } from "@/data/site";
 import Testimonials from "@/components/Testimonials";
@@ -18,28 +19,42 @@ function Label({ children, arrow }) {
 }
 
 function Marquee({ data, dark }) {
-  const half = (stars) => (
-    <span className="marquee-half">
-      {data.words.map((word, i) => (
-        <span key={word} className="marquee-word">
-          {word}
-          <span
-            className="marquee-star"
-            style={{ color: stars[i] }}
-            aria-hidden="true"
-          >
-            ✦
-          </span>
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(query.matches);
+    const onChange = (event) => setReducedMotion(event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+  // Both star-colour sets as one unit, so autoFill repeats the exact
+  // alternating colour pattern the hand-rolled two halves had.
+  const items = data.stars.flatMap((stars, set) =>
+    data.words.map((word, i) => (
+      <span key={`${set}-${word}`} className="marquee-word">
+        {word}
+        <span
+          className="marquee-star"
+          style={{ color: stars[i] }}
+          aria-hidden="true"
+        >
+          ✦
         </span>
-      ))}
-    </span>
+      </span>
+    )),
   );
   return (
     <div className={`marquee${dark ? " dark" : ""}`} aria-hidden="true">
-      <div className="marquee-track">
-        {half(data.stars[0])}
-        {half(data.stars[1])}
-      </div>
+      <FastMarquee
+        autoFill
+        play={!reducedMotion}
+        speed={dark ? 26 : 37}
+        direction="left"
+        pauseOnHover={false}
+        gradient={false}
+      >
+        {items}
+      </FastMarquee>
     </div>
   );
 }
@@ -115,8 +130,19 @@ export default function Home() {
               <span>Is A</span>
               <span className="outline">Skill.</span>
             </h1>
+            <p className="hero-lede">{site.hero.lede}</p>
             <p className="hero-sub">
-              <strong>Ankit Adhana.</strong> {site.hero.sub}
+              At Adhana Wellness, we believe fitness is built through{" "}
+              <strong>intelligent training</strong>,{" "}
+              <strong>consistency</strong> and the{" "}
+              <strong>right guidance</strong>.
+            </p>
+            <p className="hero-sub">
+              Led by Ankit Adhana, we create{" "}
+              <strong>personalised training programmes</strong> designed around
+              your body, your goals and your lifestyle to help you{" "}
+              <strong>build strength</strong>, improve performance and achieve{" "}
+              <strong>lasting results</strong>.
             </p>
             <div className="hero-actions">
               <a
@@ -136,6 +162,9 @@ export default function Home() {
                 <Icon name="instagram" size={16} /> @adhana.wellness
               </a>
             </div>
+            <p className="hero-tagline">
+              Adhana Wellness — <span>We Make A Difference.</span>
+            </p>
             <div className="hero-meta">
               {site.hero.meta.map(([num, rest]) => (
                 <span key={rest}>
@@ -176,17 +205,18 @@ export default function Home() {
             <div>
               <Label arrow="#ffb020">The Coach</Label>
               <h2 className="display h2">
-                <span style={{ color: "#b6e332" }}>Train Harder,</span>
+                <span style={{ color: "#b6e332" }}>TRAIN WITH PURPOSE.</span>
                 <br />
-                Become Stronger
+                BECOME STRONGER.
               </h2>
             </div>
             <p className="sec-intro">
-              Real transformation comes from{" "}
+              Real transformation isn't about training harder every day.
               <strong>
-                consistency, proper guidance and the right training system
+                It's about training smarter with the right guidance, a
+                structured approach and consistency
               </strong>{" "}
-              — not a generic plan copied off the internet.
+              that delivers lasting results.
             </p>
           </div>
           <div className="stats-grid">
@@ -218,14 +248,23 @@ export default function Home() {
             <div>
               <Label arrow="#2fd4c4">Core Training</Label>
               <h2 className="display h2">
-                <span style={{ color: "#2fd4c4" }}>Everything You Need</span>
+                <span style={{ color: "#2fd4c4" }}>EVERYTHING YOU NEED </span>
                 <br />
-                To Get Stronger
+                TO GET STRONGER.
               </h2>
             </div>
             <p className="sec-intro">
-              Starting out, returning after a break, or pushing for the next
-              level — <strong>your programme starts where you are now.</strong>
+              Whether you're starting your fitness journey, working towards a
+              specific goal or looking to take your performance further —{" "}
+              <strong>we build a training approach around you.</strong>
+              <br />
+              <br />{" "}
+              <strong>
+                No generic routines. No one-size-fits-all programmes. Just
+                purposeful training
+              </strong>{" "}
+              designed for real progress.
+              <br />
             </p>
           </div>
           <div className="services-grid">
@@ -256,7 +295,7 @@ export default function Home() {
                   <span className="display service-title">{s.title}</span>
                   <span className="service-copy">{s.copy}</span>
                   <span className="service-hint">
-                    How I&apos;ll train you <Icon name="arrow" size={13} />
+                    EXPLORE THE TRAINING <Icon name="arrow" size={13} />
                   </span>
                 </span>
                 <span className="service-bar" aria-hidden="true" />
@@ -273,17 +312,19 @@ export default function Home() {
             <div>
               <Label arrow="#a78bfa">The Approach</Label>
               <h2 className="display h2">
-                Personalised.
+                PERSONALISED.
                 <br />
-                <span style={{ color: "#a78bfa" }}>Biomechanics-Based.</span>
+                <span style={{ color: "#a78bfa" }}>BIOMECHANICS-BASED.</span>
               </h2>
             </div>
             <p className="sec-intro">
-              No generic workout plans.{" "}
+              Every body is different.{" "}
+              <strong>Your training should be too.</strong> We combine{" "}
               <strong>
-                Proper movement, injury prevention and structured progression
+                personalised coaching, movement-focused training and structured
+                progression
               </strong>{" "}
-              — so results actually last.
+              to help you build strength that lasts.
             </p>
           </div>
           <div className="approach-grid">
@@ -320,7 +361,12 @@ export default function Home() {
               <p className="display goal-line">
                 Train Smarter. Move Better.
                 <br />
-                <span className="outline outline-violet">Last Longer.</span>
+                <span className="outline outline-violet">
+                  BUILD STRENGTH THAT LASTS.
+                </span>
+              </p>
+              <p className="hero-tagline">
+                Adhana Wellness — <span>We Make A Difference.</span>
               </p>
             </div>
           </div>
@@ -331,15 +377,12 @@ export default function Home() {
           <div className="sec-head">
             <div>
               <Label arrow="#f5f9f8">Credentials &amp; Results</Label>
-              <h2 className="display h2">
-                Train Like
-                <br />
-                It Matters.
-              </h2>
+              <h2 className="display h2">WHERE KNOWLEDGE MEETS PERFORMANCE.</h2>
             </div>
             <p className="sec-intro light">
-              Safe, effective, science-based training — backed by{" "}
-              <strong>professional education and certification.</strong>
+              Professional knowledge. Practical experience. Structured training
+              designed to help you move better, build strength and achieve
+              lasting fitness results.
             </p>
           </div>
           <div className="cred-grid">
@@ -370,12 +413,9 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            {/* <figure className="cred-photo">
-              <img className="colour" src="/images/portrait.jpg" alt="Ankit Adhana, coach" />
-              <span className="photo-tag dark">
-                Ankit Adhana <span className="bright">/ Coach</span>
-              </span>
-            </figure> */}
+            <div className="cred-watermark" aria-hidden="true">
+              <img src="/images/w-logo.png" alt="" />
+            </div>
           </div>
         </section>
 
@@ -402,47 +442,29 @@ export default function Home() {
             {site.goals.map(([label, dataGoal, icon, color], i) => {
               const selected = goal && goal[0] === label;
               return (
-                <button
-                  key={label}
-                  type="button"
-                  className="goal-row"
-                  style={{ "--c": color }}
-                  aria-pressed={!!selected}
-                  onClick={() => setGoal(selected ? null : [label, dataGoal])}
-                >
-                  <span className="goal-num">/ 0{i + 1}</span>
-                  <span className="goal-main">
-                    <span className="icon-badge goal-icon">
-                      <Icon name={icon} size={20} />
+                <a href={wa} target="_blank" rel="noreferrer">
+                  <button
+                    key={label}
+                    type="button"
+                    className="goal-row"
+                    style={{ "--c": color }}
+                    aria-pressed={!!selected}
+                    onClick={() => setGoal(selected ? null : [label, dataGoal])}
+                  >
+                    <span className="goal-num">/ 0{i + 1}</span>
+                    <span className="goal-main">
+                      <span className="icon-badge goal-icon">
+                        <Icon name={icon} size={20} />
+                      </span>
+                      <span className="display goal-name">{label}</span>
                     </span>
-                    <span className="display goal-name">{label}</span>
-                  </span>
-                  <span className="goal-arrow" aria-hidden="true">
-                    <Icon name="arrow" size={20} />
-                  </span>
-                </button>
+                    <span className="goal-arrow" aria-hidden="true">
+                      <Icon name="arrow" size={20} />
+                    </span>
+                  </button>
+                </a>
               );
             })}
-          </div>
-
-          <div className="contact-actions">
-            <a
-              className="btn btn-green btn-wa"
-              href={wa}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Icon name="message" size={16} />{" "}
-              {goal ? `Message Ankit — ${goal[1]}` : "Message on WhatsApp"}
-            </a>
-            <a
-              className="btn btn-ghost btn-ig"
-              href={site.instagram}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Icon name="instagram" size={16} /> DM on Instagram
-            </a>
           </div>
 
           <div className="contact-meta">
@@ -488,9 +510,8 @@ export default function Home() {
                 Adhana <span className="bright">Wellness</span>
               </span>
             </span>
-            <p className="footer-note">
-              Personal training by Ankit Adhana — founder of Adhana Wellness.
-              Begin your journey.
+            <p className="hero-tagline">
+              Adhana Wellness — <span>We Make A Difference.</span>
             </p>
           </div>
           <div>
