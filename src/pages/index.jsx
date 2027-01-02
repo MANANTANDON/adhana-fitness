@@ -176,7 +176,7 @@ export default function Home() {
           <figure className="hero-photo">
             <img
               className="colour"
-              src="/images/hero.jpg"
+              src="/images/hero.PNG"
               alt="Ankit Adhana, founder of Adhana Wellness, arms crossed in the gym"
             />
             <figcaption className="hero-caption">
